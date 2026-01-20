@@ -3,19 +3,26 @@ import './App.css'
 import SearchBarImg from "../public/search bar.png";
 import MapFond from "../public/image 6.png";
 
+import LeftBar from "./Components/LeftBar";
 
 function App() {
   return (
     <div 
-      className="h-screen w-screen bg-cover bg-center bg-no-repeat overflow-hidden flex flex-col items-center"
+      className="relative h-screen w-screen bg-cover bg-center bg-no-repeat overflow-hidden"
       style={{ backgroundImage: `url(${MapFond})` }}
     >
-      {/* L'image du haut (barre de recherche) */}
-      <img 
-        src={SearchBarImg} 
-        alt="Barre de recherche" 
-        className="w-1/2 max-w-lg mt-8 drop-shadow-lg" 
-      />
+      <div className="flex flex-row ">
+        <div className="absolute left-0 top-0 mt-[4%] ml-[1%]">
+          <LeftBar/>
+        </div>
+        <div className="flex justify-center items-center h-full">
+          <img
+          src={SearchBarImg}
+          alt="Barre de recherche"
+          className="w-80 ml-[100%] mt-[3%] drop-shadow-lg"
+          />
+        </div>
+      </div>
     </div>
   );  
 }

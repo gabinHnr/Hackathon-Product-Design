@@ -14,7 +14,7 @@ import Agenda from "../../public/Calendar.svg";
 import Index from "../../public/Index.svg";
 
 import { useState } from 'react';
-
+import Analyse from "./Analyse";
 
 function OpenNextPopup({fermer, type}){
   return (
@@ -60,6 +60,9 @@ function OpenPoPup({ fermer, type }) {
           )}
           {type === "Index" && (
              <img src={Index} alt="Popup Bas" className="w-[1350px] h-[1100px] mt-[-58%] ml-[8%]" /> 
+          )}
+          {type === "Analyse" && (
+             <Analyse/>
           )}
           <div
               className="absolute top-[5%] left-[0.5%] w-[98%] h-[29%] cursor-pointer hover:bg-blue-500/10"

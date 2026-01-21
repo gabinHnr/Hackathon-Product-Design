@@ -1,4 +1,6 @@
 import './App.css'
+import './Analyse.css'
+import './Article.css'
 
 import { Map, Marker } from "pigeon-maps"
 import { useState } from 'react';
@@ -13,6 +15,7 @@ import Statistique from "../public/Statistique.svg";
 
 
 import LeftBar from "./Components/LeftBar";
+import Analyse from "./Components/Analyse";
 
 // className="absolute top-[33.9%] left-[65%] w-[99%] h-[12%] cursor-pointer 
 // border-2 border-red-500 bg-red-500/30"

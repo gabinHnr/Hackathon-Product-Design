@@ -5,28 +5,27 @@ import statName3 from '../../public/assets/papaya/Component 7.png'
 import statName4 from '../../public/assets/papaya/Component 8.png'
 import statName5 from '../../public/assets/papaya/Component 9.png'
 
-function Note() {
+function Note({valeur}) {
 
     // Note générale de la ville
-    const Note = document.getElementById("output0")
 
     return (
         <div className='Stat' id='Note'>
             <img src={note} alt="" className='stats'/>
-            <output name='output0' id='output0' className='output'>0</output>
+            <output className='output'>{valeur}</output>
         </div>
     )
 }
 
-function Stat1() {
+function Stat1({valeur}) {
 
     // stat sur les espaces verts
-    const stat1 = document.getElementById("output1")
+
 
     return (
         <div className='Stat'>
             <img src={statName1} alt="" className='stats'/>
-            <output name='output1' id='output1' className='output'>0</output>
+            <output className='output'>{valeur}</output>
         </div>
     )
 }
@@ -39,7 +38,7 @@ function Stat2() {
     return (
         <div className='Stat'>
             <img src={statName2} alt="" className='stats'/>
-            <output name='output2' id='output2' className='output'>0</output>
+            <output name='output2' id='output2' className='output'>No Data</output>
         </div>
     )
 }
@@ -52,33 +51,32 @@ function Stat3() {
     return (
         <div className='Stat'>
             <img src={statName3} alt="" className='stats'/>
-            <output name='output3' id='output3' className='output'>0</output>
+            <output name='output3' id='output3' className='output'>No Data</output>
         </div>
     )
 }
 
-function Stat4() {
+function Stat4({valeur}) {
 
     //stat sur les vélos et les pistes cyclabes
-    const stat4 = document.getElementById("output4")
+
 
     return (
         <div className='Stat'>
             <img src={statName4} alt="" className='stats'/>
-            <output name='output4' id='output4' className='output'>0</output>
+            <output className='output'>{valeur}</output>
         </div>
     )
 }
 
-function Stat5() {
+function Stat5({valeur}) {
 
     // stat sur la qualité de l'air
-    const stat5 = document.getElementById("output5")
 
     return (
         <div className='Stat'>
             <img src={statName5} alt="" className='stats'/>
-            <output name='output5' id='output5' className='output'>0</output>
+            <output className='output'>{valeur}</output>
         </div>
     )
 }

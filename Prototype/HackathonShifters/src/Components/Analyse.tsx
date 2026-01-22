@@ -2,12 +2,79 @@ import {Article, Article2, Article3} from "./Article";
 import {Note, Stat1, Stat2, Stat3, Stat4, Stat5} from "./Stats";
 import search from '../../public/assets/search bar.png'
 import exit from '../../public/assets/exit.png'
+import { useState } from 'react';
+
+
+
+const calculerScore = (qualiteAir, tempEau, nbPistes) => {
+    let score = 0;
+
+    const air = qualiteAir?.toLowerCase().trim(); 
+
+    if (air === "bon") {
+        score += 35;
+    } else if (air === "moyen") {
+        score += 15;
+    } else {
+        score += 0;
+    }
+
+
+    const tempCible = 20;
+    const maxPointsEau = 25;
+    
+    const difference = Math.abs(parseFloat(tempEau) - tempCible);
+
+    let scoreEau = maxPointsEau - (difference * 2);
+    
+    if (scoreEau < 0) scoreEau = 0;
+    
+    score += scoreEau;
+
+
+    const objectifVelo = 1500;
+    const maxPointsVelo = 40;
+    
+    const pistes = parseFloat(nbPistes) || 0; 
+
+    if (pistes >= objectifVelo) {
+        score += maxPointsVelo;
+    } else {
+        score += (pistes / objectifVelo) * maxPointsVelo;
+    }
+
+    return Math.round(score);
+};
+
+
+
+
 
 function Analyse() {
 
-    // Ville à récupérer dans la DB 
+    const [data, setData] = useState(null);
     const city = document.getElementById("city")
 
+    
+    const searchByCode = async (codePostal) => {
+        try {
+            const response = await fetch(`http://localhost:3000/api/all?code_postal=${codePostal}`);
+
+            if (!response.ok) {
+                throw new Error('Erreur réseau');
+            }
+
+            const result = await response.json();
+            console.log("Données reçues :", result);
+            
+
+            setData(result); 
+
+        } catch (error) {
+            console.error("Erreur lors de la récupération :", error);
+        }
+    };
+    
     return(
         <div className="A-page">
             <div className="header">
@@ -29,7 +96,10 @@ function Analyse() {
                     onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           console.log('Touche Entrée appuyée !');
-                        }
+                        const valeur = e.target.value; 
+
+                        searchByCode(valeur);
+                    }
                       }}
                     />
                     {/* Pour recherche la ville  */}
@@ -39,7 +109,7 @@ function Analyse() {
             </div>
 
             <div className="city">
-                <output name="city" id="city">Ville</output>
+                <output name="city" id="city">{data?.velo?.villes || "Ville"}</output>
             </div>
 
             <div className="infos">
@@ -55,11 +125,11 @@ function Analyse() {
                 <div className="resume">
 
                     {/* stats dynamiques */}
-                    <Note/>
-                    <Stat4/>
-                    <Stat5/>
-                    <Stat1/>
-
+                    <Note valeur={calculerScore(data?.air?.lib_qual, data?.eau?.moyenne, data?.velo?.total_places) || "No Data"}/>
+                    <Stat4 valeur={data?.velo?.total_places || 0} />
+                    <Stat5 valeur={data?.air?.lib_qual || 0} />
+                    <Stat1 valeur={data?.eau?.moyenne || 0} />
+                    
                     {/* stats statiques */}
                     <Stat2/>
                     <Stat3/>

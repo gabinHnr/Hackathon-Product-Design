@@ -22,6 +22,18 @@ function Analyse() {
 
                 <div className="search">
                     <img src={search} alt="" className="searchBar"/>
+                    <input 
+                    type="text" 
+                    placeholder="Tapez ici..."
+                    className="absolute top-[6.7%] left-[49%] w-[20%] -translate-x-1/2 -translate-y-1/2 p-[10px] rounded-[5px] border-none focus:outline-none"
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          console.log('Touche Entrée appuyée !');
+                        }
+                      }}
+                    />
+                    {/* Pour recherche la ville  */}
+                    <div className="absolute top-[4%] left-[62%] w-[3.1%] h-[5%] cursor-pointer"></div>
                 </div>
 
             </div>

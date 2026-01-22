@@ -1,16 +1,16 @@
 .article1{
-    height: 400px;
-    width: 900px;
+    height: 370px;
+    width: 800px;
 }
 
 .article2{
-    height: 380px;
-    width: 900px;
+    height: 350px;
+    width: 800px;
 }
 
 .article3{
-    height: 300px;
-    width: 900px;
+    height: 260px;
+    width: 800px;
 }
 
 .image{
@@ -19,16 +19,17 @@
 }
 
 .stats{
-    width: 400px;
+    width: 300px;
     margin-top: 40px;
 
 }
 
 .output{
-    font-size: 50px;
+    font-size: 30px;
 }
 
 .Stat{
     display: flex;
     flex-direction: column;
+    align-items: center;
 }

@@ -42,10 +42,13 @@ function Analyse() {
 
                 <div className="resume">
 
+                    {/* stats dynamiques */}
                     <Note/>
                     <Stat4/>
                     <Stat5/>
                     <Stat1/>
+
+                    {/* stats statiques */}
                     <Stat2/>
                     <Stat3/>
                     
